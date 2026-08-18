@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U&ME Unisex Salon & Bridal Studio</title>
+    
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0C',
+                        gold: '#D4AF37',
+                        rosegold: '#E8C39E',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Ambient Backgrounds -->
+    <div class="ambient-bg"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass px-6 py-4 flex justify-between items-center max-w-7xl mx-auto rounded-b-2xl md:mt-2 md:rounded-2xl">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <img src="img/hdlogo.jpeg" alt="U&amp;ME Logo" class="h-9 w-auto rounded-md border border-gold/30 object-contain shadow-sm">
+                <span class="text-gold font-cinzel font-bold text-xl md:text-2xl tracking-widest">U&amp;ME</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest text-rosegold items-center">
+                <a href="#services" class="hover:text-gold transition-colors duration-300">Services</a>
+                <a href="#beauty-gallery" class="hover:text-gold transition-colors duration-300">Experience</a>
+                <a href="#booking" class="hover:text-gold transition-colors duration-300">Book</a>
+                <a href="#contact" class="hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+
+            <a href="#booking" class="hidden md:inline-flex items-center gap-2 bg-gold text-obsidian px-6 py-2 rounded-full font-semibold hover:bg-rosegold transition-colors duration-300 transform hover:scale-105">
+                <i class="far fa-calendar-alt"></i> Book
+            </a>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gold text-2xl p-2" id="mobile-menu-btn" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-64 glass transform translate-x-full transition-transform duration-300 flex flex-col p-8 z-50 border-l border-gold/20">
+            <button id="close-menu-btn" class="self-end text-gold text-2xl mb-8 p-2" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+            <a href="#services" class="text-rosegold py-4 border-b border-gold/20 uppercase tracking-widest text-sm" onclick="closeMenu()">Services</a>
+            <a href="#beauty-gallery" class="text-rosegold py-4 border-b border-gold/20 uppercase tracking-widest text-sm" onclick="closeMenu()">Experience</a>
+            <a href="#booking" class="text-rosegold py-4 border-b border-gold/20 uppercase tracking-widest text-sm" onclick="closeMenu()">Book Slot</a>
+            <a href="#contact" class="text-rosegold py-4 border-b border-gold/20 uppercase tracking-widest text-sm" onclick="closeMenu()">Contact</a>
+            <a href="#booking" onclick="closeMenu()" class="mt-8 flex items-center justify-center gap-2 bg-gold text-obsidian py-3 rounded-full font-semibold">
+                <i class="far fa-calendar-alt"></i> Book Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[100svh] flex items-center justify-center relative px-4 pt-20 pb-12">
+        <div class="glass max-w-4xl w-full text-center p-8 md:p-16 rounded-3xl relative z-10 overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-br from-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            
+            <div class="max-w-xs sm:max-w-sm md:max-w-md mx-auto mb-8 relative z-20">
+                <img src="img/hdlogo.jpeg" alt="U&amp;ME HD Logo" class="w-full h-auto rounded-2xl border border-gold/40 shadow-[0_0_40px_rgba(212,175,55,0.35)] animate-logo-float">
+            </div>
+
+            <h2 class="text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.5em] text-rosegold mb-6">Welcome to Excellence</h2>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 gold-text-gradient leading-tight tracking-wide">
+                U&ME
+                <span class="block text-xl sm:text-2xl md:text-4xl mt-2 font-normal text-rosegold">Unisex Salon & Bridal Studio</span>
+            </h1>
+            <p class="text-base md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Premium Styling, Skincare, Nail Art & Bridal Transformations
+            </p>
+            
+            <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="inline-flex items-center justify-center w-full sm:w-auto gap-3 bg-gradient-to-r from-gold to-rosegold text-obsidian px-8 py-4 rounded-full font-bold text-base md:text-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                Book via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section UPGRADED -->
+    <section id="services" class="py-24 px-4 md:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold gold-text-gradient mb-4">Our Services</h2>
+                <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto">Premium treatments crafted for every style. Filter and explore what we offer.</p>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="service-tabs">
+                <button onclick="filterServices('all')" class="svc-tab active-tab px-5 py-2 rounded-full text-xs md:text-sm uppercase tracking-widest font-semibold transition-all duration-300" data-filter="all">All Services</button>
+                <button onclick="filterServices('beauty')" class="svc-tab px-5 py-2 rounded-full text-xs md:text-sm uppercase tracking-widest font-semibold transition-all duration-300" data-filter="beauty">Beauty &amp; Skincare</button>
+                <button onclick="filterServices('nail')" class="svc-tab px-5 py-2 rounded-full text-xs md:text-sm uppercase tracking-widest font-semibold transition-all duration-300" data-filter="nail">Nail Salon</button>
+                <button onclick="filterServices('bridal')" class="svc-tab px-5 py-2 rounded-full text-xs md:text-sm uppercase tracking-widest font-semibold transition-all duration-300" data-filter="bridal">Make-Up &amp; Bridal</button>
+                <button onclick="filterServices('barber')" class="svc-tab px-5 py-2 rounded-full text-xs md:text-sm uppercase tracking-widest font-semibold transition-all duration-300" data-filter="barber">Barber &amp; Grooming</button>
+            </div>
+
+            <!-- Service Cards Stack (Side-by-Side Split Cards Layout) -->
+            <div class="space-y-12" id="services-grid">
+
+                <!-- Beauty Parlour Card -->
+                <div class="svc-card glass rounded-3xl p-6 md:p-10 border border-gold/20 shadow-2xl transition-all duration-500" data-category="beauty">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Side: Title & Services List (Pill Boxes) -->
+                        <div class="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="svc-icon-wrap">
+                                    <i class="fas fa-spa text-gold text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-white font-cinzel tracking-wide">Beauty Parlour &amp; Skincare</h3>
+                            </div>
+                            <div class="w-24 h-1 bg-gold rounded-full mb-6"></div>
+
+                            <div class="space-y-3 mb-8">
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Acne Treatments &amp; Facials</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Acne%20Treatments%20%26%20Facials" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Spa Services &amp; Massage</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Spa%20Services" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Body Waxing</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Body%20Waxing" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Balayage &amp; Blow Dry</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Balayage" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Hair Extensions &amp; Styling</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Hair%20Extensions" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Eyebrow Shaping &amp; Threading</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Eyebrow%20Threading" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Pedicure</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Pedicure" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Perms &amp; Conditioning</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Perms" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20a%20Beauty%20%26%20Skincare%20service" target="_blank" class="svc-cta-btn inline-flex self-start px-8 py-3.5">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i>Book Beauty &amp; Skincare via WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Right Side: Picture -->
+                        <div class="lg:col-span-5 h-full min-h-[300px] lg:min-h-[480px] rounded-2xl overflow-hidden relative border border-gold/20 shadow-xl group order-1 lg:order-2">
+                            <img src="img/Beauty Parlour &amp; Skincare.jpg" alt="Beauty Parlour &amp; Skincare" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/80 via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="text-xs uppercase tracking-widest font-bold text-gold bg-black/60 px-3 py-1 rounded-full border border-gold/30">Skincare &amp; Beauty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nail Salon Card -->
+                <div class="svc-card glass rounded-3xl p-6 md:p-10 border border-gold/20 shadow-2xl transition-all duration-500" data-category="nail">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Side: Title & Services List (Pill Boxes) -->
+                        <div class="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="svc-icon-wrap">
+                                    <i class="fas fa-hand-sparkles text-gold text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-white font-cinzel tracking-wide">Nail Salon</h3>
+                            </div>
+                            <div class="w-24 h-1 bg-gold rounded-full mb-6"></div>
+
+                            <div class="space-y-3 mb-8">
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">French &amp; Men's Manicures</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Manicures" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Nail Art &amp; Designs</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Nail%20Art" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Acrylic &amp; Stiletto Nails</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Acrylic%20Nails" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Nail Extensions</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Nail%20Extensions" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Nail Cut, Filing &amp; Repair</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Nail%20Cut" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Polish Removal &amp; Changes</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Polish%20Removal" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20a%20Nail%20Salon%20service" target="_blank" class="svc-cta-btn inline-flex self-start px-8 py-3.5">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i>Book Nail Salon via WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Right Side: Picture -->
+                        <div class="lg:col-span-5 h-full min-h-[300px] lg:min-h-[480px] rounded-2xl overflow-hidden relative border border-gold/20 shadow-xl group order-1 lg:order-2">
+                            <img src="img/Nail Salon.jpg" alt="Nail Salon" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/80 via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="text-xs uppercase tracking-widest font-bold text-gold bg-black/60 px-3 py-1 rounded-full border border-gold/30">Nail Artistry</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Make-Up & Bridal Card -->
+                <div class="svc-card glass rounded-3xl p-6 md:p-10 border border-gold/20 shadow-2xl transition-all duration-500" data-category="bridal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Side: Title & Services List (Pill Boxes) -->
+                        <div class="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="svc-icon-wrap">
+                                    <i class="fas fa-ring text-gold text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-white font-cinzel tracking-wide">Make-Up &amp; Bridal Studio</h3>
+                            </div>
+                            <div class="w-24 h-1 bg-gold rounded-full mb-6"></div>
+
+                            <div class="space-y-3 mb-8">
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Airbrush Make-up</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Airbrush%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Bridal Make-up &amp; Styling</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Bridal%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Beauty Makeovers</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Beauty%20Makeover" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Eye Make-up &amp; Brow Shaping</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Eye%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Special Occasion Makeup</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Special%20Occasion%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Men's Makeup</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Mens%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Fashion Show &amp; TV Make-up</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Fashion%20Show%20Makeup" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20a%20Bridal%20Studio%20service" target="_blank" class="svc-cta-btn inline-flex self-start px-8 py-3.5">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i>Book Bridal Studio via WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Right Side: Picture -->
+                        <div class="lg:col-span-5 h-full min-h-[300px] lg:min-h-[480px] rounded-2xl overflow-hidden relative border border-gold/20 shadow-xl group order-1 lg:order-2">
+                            <img src="img/Make-Up &amp; Bridal Studio.jpg" alt="Make-Up &amp; Bridal Studio" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/80 via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="text-xs uppercase tracking-widest font-bold text-gold bg-black/60 px-3 py-1 rounded-full border border-gold/30">Bridal &amp; Makeover</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barber & Grooming Card -->
+                <div class="svc-card glass rounded-3xl p-6 md:p-10 border border-gold/20 shadow-2xl transition-all duration-500" data-category="barber">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left Side: Title & Services List (Pill Boxes) -->
+                        <div class="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="svc-icon-wrap">
+                                    <i class="fas fa-cut text-gold text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-white font-cinzel tracking-wide">Barber &amp; Men's Grooming</h3>
+                            </div>
+                            <div class="w-24 h-1 bg-gold rounded-full mb-6"></div>
+
+                            <div class="space-y-3 mb-8">
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Beard Conditioning &amp; Dyeing</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Beard%20Service" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Hot Towel &amp; Straight Razor Shave</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Hot%20Towel%20Shave" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Buzz, Fade &amp; Military Cuts</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Fade%20Cut" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Scissor Cut &amp; Trims</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Scissor%20Cut" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Scalp &amp; Capillary Treatments</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Scalp%20Treatment" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Hair Colouring &amp; Straightening</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Hair%20Colouring" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                                <div class="glass rounded-xl p-3.5 px-5 border border-gold/15 flex items-center justify-between hover:border-gold/50 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gold font-bold"></i>
+                                        <span class="text-sm md:text-base font-medium text-gray-200">Groom Packages &amp; Kids Cuts</span>
+                                    </div>
+                                    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20Groom%20Package" target="_blank" class="text-xs text-gold border border-gold/30 hover:bg-gold hover:text-obsidian px-3 py-1 rounded-full font-semibold transition-all">Book →</a>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20want%20to%20book%20a%20Barber%20%26%20Grooming%20service" target="_blank" class="svc-cta-btn inline-flex self-start px-8 py-3.5">
+                                <i class="fab fa-whatsapp mr-2 text-lg"></i>Book Barber &amp; Grooming via WhatsApp
+                            </a>
+                        </div>
+
+                        <!-- Right Side: Picture -->
+                        <div class="lg:col-span-5 h-full min-h-[300px] lg:min-h-[480px] rounded-2xl overflow-hidden relative border border-gold/20 shadow-xl group order-1 lg:order-2">
+                            <img src="img/Barber &amp; Men's Grooming.jpg" alt="Barber &amp; Men's Grooming" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/80 via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute bottom-6 left-6 right-6">
+                                <span class="text-xs uppercase tracking-widest font-bold text-gold bg-black/60 px-3 py-1 rounded-full border border-gold/30">Men's Grooming</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE U&ME EXPERIENCE — Interactive Slider -->
+    <section id="beauty-gallery" class="py-24 px-4 md:px-8 relative z-10">
+        <!-- Section Header -->
+        <div class="text-center mb-14">
+            <p class="text-xs uppercase tracking-[0.4em] text-gold mb-3">Step Inside</p>
+            <h2 class="text-3xl md:text-5xl font-bold gold-text-gradient mb-4">The U&amp;ME Experience</h2>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto">Real spaces, real transformations — a glimpse inside our luxury studio.</p>
+            <div class="w-24 h-1 bg-gold mx-auto rounded-full mt-6"></div>
+        </div>
+
+        <!-- Outer Dynamic Sizing Box -->
+        <div class="max-w-5xl mx-auto transition-all duration-500 ease-in-out" id="slider-outer-box">
+            <!-- Slider Wrapper -->
+            <div class="relative rounded-3xl overflow-hidden glass border border-gold/20 shadow-2xl select-none"
+                 id="slider-wrapper"
+                 style="box-shadow: 0 0 60px rgba(212,175,55,0.1);">
+
+                <!-- Slides Track -->
+                <div class="aspect-[16/9] relative overflow-hidden bg-black transition-all duration-500 ease-in-out" id="slider-track">
+                    <!-- Slide 1 (Landscape) -->
+                    <div class="slider-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10" data-index="0" data-aspect="landscape">
+                        <img src="img/u0.webp" alt="Grand Entrance" class="w-full h-full object-cover object-center">
+                        <div class="slider-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-20">
+                            <span class="slider-badge">Night Ambiance</span>
+                            <h3 class="slider-title">The Grand Entrance</h3>
+                            <p class="slider-desc">Located on Chennai Highway, welcoming you into an oasis of beauty and luxury.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 (Portrait) -->
+                    <div class="slider-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-index="1" data-aspect="portrait">
+                        <img src="img/u1.webp" alt="Styling Lounge" class="w-full h-full object-cover object-center">
+                        <div class="slider-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-20">
+                            <span class="slider-badge">Hair &amp; Grooming</span>
+                            <h3 class="slider-title">Modern Styling Lounge</h3>
+                            <p class="slider-desc">Ergonomic leather chairs with warm, halo-illuminated vanity mirrors.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 (Portrait) -->
+                    <div class="slider-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-index="2" data-aspect="portrait">
+                        <img src="img/u2.webp" alt="Treatment Space" class="w-full h-full object-cover object-center">
+                        <div class="slider-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-20">
+                            <span class="slider-badge">Spa &amp; Skincare</span>
+                            <h3 class="slider-title">Serene Pampering Space</h3>
+                            <p class="slider-desc">Quiet, spacious ambiance tailored for relaxing facials and spa treatments.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 (Portrait) -->
+                    <div class="slider-slide absolute inset-0 transition-opacity duration-700 opacity-0" data-index="3" data-aspect="portrait">
+                        <img src="img/u4.webp" alt="Studio View" class="w-full h-full object-cover object-center">
+                        <div class="slider-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 z-20">
+                            <span class="slider-badge">Luxury Interior</span>
+                            <h3 class="slider-title">Spacious Studio Layout</h3>
+                            <p class="slider-desc">A wide, pristine aesthetic designed for total comfort and hygiene.</p>
+                        </div>
+                    </div>
+
+                    <!-- Prev Button -->
+                    <button id="slider-prev" class="slider-nav-btn left-3 md:left-5" aria-label="Previous Slide">
+                        <i class="fas fa-chevron-left text-sm md:text-base"></i>
+                    </button>
+                    <!-- Next Button -->
+                    <button id="slider-next" class="slider-nav-btn right-3 md:right-5" aria-label="Next Slide">
+                        <i class="fas fa-chevron-right text-sm md:text-base"></i>
+                    </button>
+                </div>
+
+                <!-- Bottom Controls Bar -->
+                <div class="flex items-center justify-between px-6 py-4 bg-black/80 border-t border-gold/10">
+                    <!-- Dots -->
+                    <div class="flex items-center gap-2" id="slider-dots">
+                        <button class="slider-dot active-dot" data-dot="0" aria-label="Slide 1"></button>
+                        <button class="slider-dot" data-dot="1" aria-label="Slide 2"></button>
+                        <button class="slider-dot" data-dot="2" aria-label="Slide 3"></button>
+                        <button class="slider-dot" data-dot="3" aria-label="Slide 4"></button>
+                    </div>
+                    <!-- Counter -->
+                    <span class="text-gold/60 text-xs font-semibold tracking-widest uppercase">
+                        <span id="slider-current">1</span> / <span id="slider-total">4</span>
+                    </span>
+                    <!-- Autoplay toggle -->
+                    <button id="slider-play-btn" class="text-gold/50 hover:text-gold transition-colors duration-300 text-sm" title="Pause/Play autoplay">
+                        <i class="fas fa-pause" id="play-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK AN APPOINTMENT SECTION -->
+    <section id="booking" class="py-24 px-4 md:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-14">
+                <p class="text-xs uppercase tracking-[0.4em] text-gold mb-3">Reserve Your Slot</p>
+                <h2 class="text-3xl md:text-5xl font-bold gold-text-gradient mb-4">Book An Appointment</h2>
+                <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto">Select your preferred service, date &amp; time slot — we'll confirm your reservation instantly via WhatsApp.</p>
+                <div class="w-24 h-1 bg-gold mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="glass border border-gold/20 p-6 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden"
+                 style="box-shadow: 0 0 60px rgba(212,175,55,0.1);">
+                <div class="svc-glow"></div>
+
+                <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="book-name" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Full Name *</label>
+                            <div class="relative">
+                                <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <input type="text" id="book-name" required placeholder="Enter your full name"
+                                       class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white placeholder-gray-500 focus:border-gold focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div>
+                            <label for="book-phone" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Phone / WhatsApp Number *</label>
+                            <div class="relative">
+                                <i class="fas fa-phone-alt absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <input type="tel" id="book-phone" required placeholder="+91 90000 00000"
+                                       class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white placeholder-gray-500 focus:border-gold focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Service Category -->
+                        <div>
+                            <label for="book-category" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Service Category *</label>
+                            <div class="relative">
+                                <i class="fas fa-list absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <select id="book-category" required onchange="updateServiceOptions()"
+                                        class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white focus:border-gold focus:outline-none transition-colors appearance-none">
+                                    <option value="" disabled selected>Select category...</option>
+                                    <option value="Beauty Parlour &amp; Skincare">Beauty Parlour &amp; Skincare</option>
+                                    <option value="Nail Salon">Nail Salon</option>
+                                    <option value="Make-Up &amp; Bridal Studio">Make-Up &amp; Bridal Studio</option>
+                                    <option value="Barber &amp; Men's Grooming">Barber &amp; Men's Grooming</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Specific Treatment -->
+                        <div>
+                            <label for="book-service" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Specific Service / Treatment</label>
+                            <div class="relative">
+                                <i class="fas fa-cut absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <select id="book-service"
+                                        class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white focus:border-gold focus:outline-none transition-colors appearance-none">
+                                    <option value="General Consultation">Select specific treatment...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Preferred Date -->
+                        <div>
+                            <label for="book-date" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Preferred Date *</label>
+                            <div class="relative">
+                                <i class="fas fa-calendar-alt absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <input type="date" id="book-date" required
+                                       class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white focus:border-gold focus:outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <!-- Preferred Time -->
+                        <div>
+                            <label for="book-time" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Preferred Time Slot *</label>
+                            <div class="relative">
+                                <i class="fas fa-clock absolute left-4 top-1/2 -translate-y-1/2 text-gold/50"></i>
+                                <select id="book-time" required
+                                        class="w-full bg-black/60 border border-gold/20 rounded-xl pl-11 pr-4 py-3.5 text-white focus:border-gold focus:outline-none transition-colors appearance-none">
+                                    <option value="" disabled selected>Select time slot...</option>
+                                    <option value="09:00 AM">09:00 AM - Morning</option>
+                                    <option value="11:00 AM">11:00 AM - Morning</option>
+                                    <option value="01:00 PM">01:00 PM - Afternoon</option>
+                                    <option value="03:00 PM">03:00 PM - Afternoon</option>
+                                    <option value="05:00 PM">05:00 PM - Evening</option>
+                                    <option value="07:00 PM">07:00 PM - Evening</option>
+                                    <option value="09:00 PM">09:00 PM - Night</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div>
+                        <label for="book-notes" class="block text-gold text-xs uppercase tracking-widest font-semibold mb-2">Special Notes / Preferences (Optional)</label>
+                        <textarea id="book-notes" rows="3" placeholder="Stylist preference, allergy details, or any special requests..."
+                                  class="w-full bg-black/60 border border-gold/20 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:border-gold focus:outline-none transition-colors"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="svc-cta-btn w-full py-4 text-base font-bold flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        Confirm &amp; Book Appointment via WhatsApp
+                    </button>
+
+                    <!-- Success Alert -->
+                    <div id="booking-success" class="hidden p-4 rounded-xl glass border border-green-500/40 text-green-400 text-center text-sm font-semibold">
+                        <i class="fas fa-check-circle mr-2 text-lg"></i>
+                        Redirecting to WhatsApp to complete your booking...
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer id="contact" class="pt-24 pb-12 px-4 md:px-8 relative z-10 bg-obsidian">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16 mb-16">
+            
+            <!-- Brand & Intro -->
+            <div>
+                <h3 class="text-3xl font-bold gold-text-gradient mb-6 font-cinzel">U&ME</h3>
+                <p class="text-gray-400 mb-8 text-sm md:text-base leading-relaxed">
+                    Elevate your beauty experience with premium styling, expert skincare, exquisite nail art, and bridal transformations.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="https://instagram.com/uandmesalon2025" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center text-gold hover:bg-gold hover:text-obsidian transition-all duration-300 transform hover:-translate-y-1" aria-label="Instagram">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/919092013656" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center text-gold hover:bg-gold hover:text-obsidian transition-all duration-300 transform hover:-translate-y-1" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6 font-cinzel tracking-widest border-b border-gold/20 pb-2 inline-block">Contact Us</h4>
+                <ul class="space-y-6 text-gray-400 text-sm md:text-base">
+                    <li class="flex items-start group">
+                        <div class="w-10 h-10 rounded-full glass flex items-center justify-center text-gold shrink-0 mr-4 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <span class="pt-2">89, Chennai - Tiruvallur High Rd, Perumalpatu, Veppambaattu, Tamil Nadu 602024</span>
+                    </li>
+                    <li class="flex items-center group">
+                        <div class="w-10 h-10 rounded-full glass flex items-center justify-center text-gold shrink-0 mr-4 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <a href="tel:+919092013656" class="hover:text-gold transition-colors pt-1">+91 90920 13656</a>
+                    </li>
+                    <li class="flex items-start group">
+                        <div class="w-10 h-10 rounded-full glass flex items-center justify-center text-gold shrink-0 mr-4 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="pt-1">
+                            <p>Monday - Sunday (All Days)</p>
+                            <p class="text-gold font-semibold mt-1">8:00 AM – 10:00 PM</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Map Iframe -->
+            <div class="h-64 lg:h-full min-h-[250px] rounded-2xl overflow-hidden glass p-1 shadow-lg">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15541.340058728988!2d79.972986!3d13.10967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a528db7cbef76d5%3A0xc31eb5c556b6ed!2sVeppampattu%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; border-radius: 0.75rem;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="U&ME Salon Location">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center text-gray-500 text-xs md:text-sm border-t border-gold/10 pt-8 mt-8">
+            &copy; <span id="year"></span> U&ME Unisex Salon & Bridal Studio. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919092013656?text=Hi%20U%26ME%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" 
+       class="fixed bottom-6 right-6 z-50 glass whatsapp-float w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center text-[#25D366] bg-obsidian/50 hover:bg-[#25D366] hover:text-white hover:scale-110 transition-all duration-300 shadow-[0_0_20px_rgba(37,211,102,0.3)] border border-[#25D366]/30"
+       aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp text-3xl md:text-4xl"></i>
+    </a>
+
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
